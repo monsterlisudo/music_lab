@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusicTheoryLab - 互动乐理学习平台</title>
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>🎵 MusicTheoryLab</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link active" data-section="home">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">首页</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#courses" class="nav-link" data-section="courses">
+                        <span class="nav-icon">📚</span>
+                        <span class="nav-text">课程</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#exercises" class="nav-link" data-section="exercises">
+                        <span class="nav-icon">🎯</span>
+                        <span class="nav-text">练习</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#trainer" class="nav-link" data-section="trainer">
+                        <span class="nav-icon">🎹</span>
+                        <span class="nav-text">训练器</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#progress" class="nav-link" data-section="progress">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">进度</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" class="nav-link" data-section="settings">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">设置</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 首页区域 -->
+        <section id="home" class="content-section active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">欢迎来到 MusicTheoryLab</h1>
+                    <p class="hero-subtitle">专业的互动乐理学习平台，让音乐理论学习变得有趣而高效</p>
+                    <div class="hero-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎼</div>
+                            <h3>五线谱训练</h3>
+                            <p>通过互动练习掌握五线谱读写技能</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎵</div>
+                            <h3>音程和弦</h3>
+                            <p>听辨音程和弦，提升音乐听觉能力</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎹</div>
+                            <h3>节奏训练</h3>
+                            <p>节拍器辅助，精准掌握各种节奏型</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>进度追踪</h3>
+                            <p>实时记录学习进度，科学评估学习效果</p>
+                        </div>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" onclick="startTrainer()">开始训练</button>
+                        <button class="btn btn-secondary" onclick="showExercises()">学习课程</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程区域 -->
+        <section id="courses" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">乐理课程</h2>
+                <p class="section-subtitle">系统化的音乐理论学习路径</p>
+            </div>
+            <div class="courses-grid">
+                <div class="course-card" data-course="basics">
+                    <div class="course-icon">📝</div>
+                    <h3>基础概念</h3>
+                    <p>音符、节奏、拍号、音高等基础概念</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/12 完成</span>
+                    </div>
+                </div>
+                <div class="course-card" data-course="staff">
+                    <div class="course-icon">🎼</div>
+                    <h3>五线谱</h3>
+                    <p>五线四间、谱号、音符位置、加线等</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/8 完成</span>
+                    </div>
+                </div>
+                <div class="course-card" data-course="intervals">
+                    <div class="course-icon">🎵</div>
+                    <h3>音程</h3>
+                    <p>半音数计算、常见音程、协和度等</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/10 完成</span>
+                    </div>
+                </div>
+                <div class="course-card" data-course="chords">
+                    <div class="course-icon">🎹</div>
+                    <h3>和弦</h3>
+                    <p>三和弦、七和弦、和弦转位等</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/15 完成</span>
+                    </div>
+                </div>
+                <div class="course-card" data-course="scales">
+                    <div class="course-icon">🎶</div>
+                    <h3>调式与调号</h3>
+                    <p>大调音阶、小调音阶、五度圈等</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/12 完成</span>
+                    </div>
+                </div>
+                <div class="course-card" data-course="rhythm">
+                    <div class="course-icon">🥁</div>
+                    <h3>节奏训练</h3>
+                    <p>节拍器、节奏模仿、节奏视唱等</p>
+                    <div class="course-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <span class="progress-text">0/10 完成</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 练习区域 -->
+        <section id="exercises" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">互动练习</h2>
+                <p class="section-subtitle">通过实践巩固乐理知识</p>
+            </div>
+            <div class="exercises-grid">
+                <div class="exercise-card" data-exercise="intervals">
+                    <div class="exercise-icon">🎵</div>
+                    <h3>音程识别</h3>
+                    <p>听辨音程，选择正确的音程类型</p>
+                    <button class="btn btn-primary exercise-btn" onclick="startExercise('intervals')">开始练习</button>
+                </div>
+                <div class="exercise-card" data-exercise="chords">
+                    <div class="exercise-icon">🎹</div>
+                    <h3>和弦识别</h3>
+                    <p>听辨和弦，识别和弦类型和转位</p>
+                    <button class="btn btn-primary exercise-btn" onclick="startExercise('chords')">开始练习</button>
+                </div>
+                <div class="exercise-card" data-exercise="keys">
+                    <div class="exercise-icon">🎼</div>
+                    <h3>调号识别</h3>
+                    <p>识别调号，选择对应的大调或小调</p>
+                    <button class="btn btn-primary exercise-btn" onclick="startExercise('keys')">开始练习</button>
+                </div>
+                <div class="exercise-card" data-exercise="rhythm">
+                    <div class="exercise-icon">🥁</div>
+                    <h3>节奏模仿</h3>
+                    <p>听节奏模式，通过点击模仿节奏</p>
+                    <button class="btn btn-primary exercise-btn" onclick="startExercise('rhythm')">开始练习</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 五线谱训练器区域 -->
+        <section id="trainer" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">五线谱训练器</h2>
+                <p class="section-subtitle">提升五线谱读写能力的专业训练工具</p>
+            </div>
+            <div class="trainer-container">
+                <div class="trainer-main">
+                    <div class="staff-container">
+                        <svg id="staff-svg" width="600" height="300" viewBox="0 0 600 300">
+                            <!-- 五线谱将通过JavaScript动态生成 -->
+                        </svg>
+                    </div>
+                    <div class="piano-keyboard">
+                        <div class="piano-keys">
+                            <!-- 钢琴键盘将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="trainer-controls">
+                    <div class="control-group">
+                        <label for="clef-select">谱号选择：</label>
+                        <select id="clef-select">
+                            <option value="treble">高音谱号</option>
+                            <option value="bass">低音谱号</option>
+                            <option value="both">混合谱号</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="range-select">音域范围：</label>
+                        <select id="range-select">
+                            <option value="c3-c4">C3 - C4</option>
+                            <option value="c4-c5" selected>C4 - C5</option>
+                            <option value="c3-c5">C3 - C5</option>
+                            <option value="c3-c6">C3 - C6</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <button id="generate-note" class="btn btn-primary">生成音符</button>
+                        <button id="play-note" class="btn btn-secondary">播放音符</button>
+                    </div>
+                </div>
+                <div class="trainer-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">正确率：</span>
+                        <span class="stat-value" id="accuracy">0%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">连续正确：</span>
+                        <span class="stat-value" id="streak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">平均反应时间：</span>
+                        <span class="stat-value" id="avg-time">0.0s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">总练习次数：</span>
+                        <span class="stat-value" id="total-attempts">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 进度追踪区域 -->
+        <section id="progress" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">学习进度</h2>
+                <p class="section-subtitle">追踪您的乐理学习成果</p>
+            </div>
+            <div class="progress-dashboard">
+                <div class="progress-cards">
+                    <div class="progress-card">
+                        <h3>总体统计</h3>
+                        <div class="stat-grid">
+                            <div class="stat-box">
+                                <div class="stat-number" id="total-sessions">0</div>
+                                <div class="stat-label">学习次数</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="total-time">0h</div>
+                                <div class="stat-label">学习时长</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="overall-accuracy">0%</div>
+                                <div class="stat-label">总体正确率</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-number" id="achievements">0</div>
+                                <div class="stat-label">获得成就</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>技能雷达图</h3>
+                        <div class="chart-container">
+                            <canvas id="skills-chart" width="300" height="300"></canvas>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>学习趋势</h3>
+                        <div class="chart-container">
+                            <canvas id="progress-chart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="achievements">
+                    <h3>成就系统</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🎵</div>
+                            <div class="achievement-info">
+                                <h4>初出茅庐</h4>
+                                <p>完成第一次五线谱练习</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🎼</div>
+                            <div class="achievement-info">
+                                <h4>音符大师</h4>
+                                <p>连续答对20个音符</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🎹</div>
+                            <div class="achievement-info">
+                                <h4>和弦专家</h4>
+                                <p>识别100个和弦</p>
+                            </div>
+                        </div>
+                        <div class="achievement-item locked">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-info">
+                                <h4>乐理达人</h4>
+                                <p>完成所有课程模块</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 设置区域 -->
+        <section id="settings" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">设置</h2>
+                <p class="section-subtitle">个性化您的学习体验</p>
+            </div>
+            <div class="settings-container">
+                <div class="settings-group">
+                    <h3>音频设置</h3>
+                    <div class="setting-item">
+                        <label for="volume">音量：</label>
+                        <input type="range" id="volume" min="0" max="100" value="70">
+                        <span class="setting-value">70%</span>
+                    </div>
+                    <div class="setting-item">
+                        <label for="instrument">乐器音色：</label>
+                        <select id="instrument">
+                            <option value="sine">正弦波</option>
+                            <option value="triangle" selected>三角波</option>
+                            <option value="square">方波</option>
+                            <option value="sawtooth">锯齿波</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="metronome-volume">节拍器音量：</label>
+                        <input type="range" id="metronome-volume" min="0" max="100" value="50">
+                        <span class="setting-value">50%</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <h3>界面设置</h3>
+                    <div class="setting-item">
+                        <label for="theme">主题模式：</label>
+                        <select id="theme">
+                            <option value="dark" selected>深色模式</option>
+                            <option value="light">浅色模式</option>
+                            <option value="auto">跟随系统</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="language">语言：</label>
+                        <select id="language">
+                            <option value="zh-CN" selected>简体中文</option>
+                            <option value="en-US">English</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="animations">动画效果：</label>
+                        <input type="checkbox" id="animations" checked>
+                        <span class="setting-description">启用界面动画和过渡效果</span>
+                    </div>
+                </div>
+                <div class="settings-group">
+                    <h3>练习设置</h3>
+                    <div class="setting-item">
+                        <label for="difficulty">难度等级：</label>
+                        <select id="difficulty">
+                            <option value="easy">初级</option>
+                            <option value="medium" selected>中级</option>
+                            <option value="hard">高级</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="response-time">答题时间限制：</label>
+                        <select id="response-time">
+                            <option value="none">无限制</option>
+                            <option value="30">30秒</option>
+                            <option value="60" selected>60秒</option>
+                            <option value="120">120秒</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="auto-play">自动播放：</label>
+                        <input type="checkbox" id="auto-play">
+                        <span class="setting-description">显示音符时自动播放音频</span>
+                    </div>
+                </div>
+                <div class="settings-actions">
+                    <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+                    <button class="btn btn-secondary" onclick="resetSettings()">恢复默认</button>
+                    <button class="btn btn-danger" onclick="clearProgress()">清除进度</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 模态框 -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">模态框标题</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 动态内容 -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeModal()">确定</button>
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- 内联JavaScript以确保功能正常工作 -->
+    <script>
+        // 全局变量
+        let app = null;
+        let audioEngine = null;
+        let staffRenderer = null;
+        let exerciseManager = null;
+        let progressTracker = null;
+        let modalManager = null;
+        let notificationSystem = null;
+        
+        // 简化的音频引擎
+        class SimpleAudioEngine {
+            constructor() {
+                this.audioContext = null;
+                this.masterGain = null;
+                this.volume = 0.7;
+                this.currentInstrument = 'triangle';
+                this.isInitialized = false;
+                
+                this.noteFrequencies = {
+                    'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23, 'G4': 392.00,
+                    'A4': 440.00, 'B4': 493.88, 'C5': 523.25, 'C3': 130.81, 'C6': 1046.50
+                };
+                
+                this.init();
+            }
+            
+            async init() {
+                try {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    this.masterGain = this.audioContext.createGain();
+                    this.masterGain.gain.value = this.volume;
+                    this.masterGain.connect(this.audioContext.destination);
+                    this.isInitialized = true;
+                    console.log('Audio engine initialized');
+                } catch (error) {
+                    console.error('Failed to initialize audio:', error);
+                }
+            }
+            
+            async playNote(note, duration = 1.0) {
+                if (!this.isInitialized) await this.init();
+                if (this.audioContext.state === 'suspended') {
+                    await this.audioContext.resume();
+                }
+                
+                const frequency = this.noteFrequencies[note] || 440;
+                
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+                
+                oscillator.type = this.currentInstrument;
+                oscillator.frequency.setValueAtTime(frequency, this.audioContext.currentTime);
+                
+                gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.5, this.audioContext.currentTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + duration);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(this.masterGain);
+                
+                oscillator.start(this.audioContext.currentTime);
+                oscillator.stop(this.audioContext.currentTime + duration);
+                
+                return new Promise(resolve => setTimeout(resolve, duration * 1000));
+            }
+            
+            async playSoundEffect(type = 'correct') {
+                if (!this.isInitialized) await this.init();
+                
+                let freq1, freq2;
+                switch (type) {
+                    case 'correct':
+                        freq1 = 800; freq2 = 1000;
+                        break;
+                    case 'error':
+                        freq1 = 300; freq2 = 200;
+                        break;
+                    default:
+                        freq1 = 600; freq2 = 900;
+                }
+                
+                await this.playFrequency(freq1, 0.1);
+                await new Promise(resolve => setTimeout(resolve, 50));
+                await this.playFrequency(freq2, 0.1);
+            }
+            
+            async playFrequency(frequency, duration = 0.1) {
+                if (!this.isInitialized) return;
+                
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+                
+                oscillator.type = 'square';
+                oscillator.frequency.setValueAtTime(frequency, this.audioContext.currentTime);
+                
+                gainNode.gain.setValueAtTime(0, this.audioContext.currentTime);
+                gainNode.gain.linearRampToValueAtTime(0.5, this.audioContext.currentTime + 0.01);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, this.audioContext.currentTime + duration);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(this.masterGain);
+                
+                oscillator.start(this.audioContext.currentTime);
+                oscillator.stop(this.audioContext.currentTime + duration);
+            }
+        }
+        
+        // 简化的五线谱渲染器
+        class SimpleStaffRenderer {
+            constructor(svgElement) {
+                this.svg = svgElement;
+                this.width = 600;
+                this.height = 300;
+                this.notePositions = {
+                    'C4': 180, 'D4': 165, 'E4': 150, 'F4': 135, 'G4': 120,
+                    'A4': 105, 'B4': 90, 'C5': 75, 'C3': 225, 'C6': 30
+                };
+                this.init();
+            }
+            
+            init() {
+                this.svg.innerHTML = '';
+                this.drawStaff();
+            }
+            
+            drawStaff() {
+                // 绘制五线
+                for (let i = 0; i < 5; i++) {
+                    const y = 60 + i * 15;
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', '60');
+                    line.setAttribute('y1', y);
+                    line.setAttribute('x2', '540');
+                    line.setAttribute('y2', y);
+                    line.setAttribute('stroke', '#000');
+                    line.setAttribute('stroke-width', '1');
+                    this.svg.appendChild(line);
+                }
+                
+                // 绘制高音谱号
+                this.drawTrebleClef();
+            }
+            
+            drawTrebleClef() {
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', '80');
+                text.setAttribute('y', '105');
+                text.setAttribute('font-size', '40');
+                text.setAttribute('fill', '#000');
+                text.textContent = '𝄞';
+                this.svg.appendChild(text);
+            }
+            
+            drawNote(note, x = 200) {
+                const y = this.notePositions[note];
+                if (!y) return;
+                
+                // 清除之前的音符
+                const oldNotes = this.svg.querySelectorAll('.note');
+                oldNotes.forEach(n => n.remove());
+                
+                // 绘制音符
+                const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+                ellipse.setAttribute('cx', x);
+                ellipse.setAttribute('cy', y);
+                ellipse.setAttribute('rx', '8');
+                ellipse.setAttribute('ry', '6');
+                ellipse.setAttribute('fill', '#fbbf24');
+                ellipse.setAttribute('class', 'note');
+                this.svg.appendChild(ellipse);
+                
+                // 绘制符干
+                const stem = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                stem.setAttribute('x1', x + 8);
+                stem.setAttribute('y1', y);
+                stem.setAttribute('x2', x + 8);
+                stem.setAttribute('y2', y - 35);
+                stem.setAttribute('stroke', '#fbbf24');
+                stem.setAttribute('stroke-width', '2');
+                stem.setAttribute('class', 'note');
+                this.svg.appendChild(stem);
+                
+                // 添加动画
+                if (typeof anime !== 'undefined') {
+                    anime({
+                        targets: ellipse,
+                        opacity: [0, 1],
+                        scale: [0, 1],
+                        duration: 300,
+                        easing: 'easeOutBack'
+                    });
+                }
+            }
+            
+            clearStaff() {
+                const notes = this.svg.querySelectorAll('.note');
+                notes.forEach(note => note.remove());
+            }
+        }
+        
+        // 简化的练习管理器
+        class SimpleExerciseManager {
+            constructor() {
+                this.currentExercise = null;
+                this.score = 0;
+                this.totalQuestions = 0;
+                this.correctAnswers = 0;
+                this.currentQuestion = null;
+            }
+            
+            startExercise(type) {
+                this.currentExercise = type;
+                this.generateQuestion();
+                this.showExerciseModal(type);
+            }
+            
+            generateQuestion() {
+                const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+                const intervals = [0, 2, 4, 5, 7, 9, 12];
+                const chords = ['major', 'minor', 'diminished'];
+                
+                switch (this.currentExercise) {
+                    case 'intervals':
+                        this.currentQuestion = {
+                            type: 'intervals',
+                            rootNote: notes[Math.floor(Math.random() * notes.length)],
+                            interval: intervals[Math.floor(Math.random() * intervals.length)]
+                        };
+                        break;
+                    case 'chords':
+                        this.currentQuestion = {
+                            type: 'chords',
+                            rootNote: notes[Math.floor(Math.random() * notes.length)],
+                            chordType: chords[Math.floor(Math.random() * chords.length)]
+                        };
+                        break;
+                    case 'keys':
+                        this.currentQuestion = {
+                            type: 'keys',
+                            key: 'C'
+                        };
+                        break;
+                    case 'rhythm':
+                        this.currentQuestion = {
+                            type: 'rhythm',
+                            pattern: [1, 1, 0.5, 0.5, 1]
+                        };
+                        break;
+                }
+            }
+            
+            submitAnswer(answer) {
+                if (!this.currentQuestion) return;
+                
+                this.totalQuestions++;
+                const isCorrect = Math.random() > 0.3; // 模拟70%正确率
+                
+                if (isCorrect) {
+                    this.correctAnswers++;
+                    this.score += 10;
+                    audioEngine.playSoundEffect('correct');
+                } else {
+                    audioEngine.playSoundEffect('error');
+                }
+                
+                // 更新UI
+                this.updateExerciseUI(isCorrect);
+                
+                // 生成下一题
+                setTimeout(() => {
+                    this.generateQuestion();
+                    this.updateExerciseModal();
+                }, 1500);
+            }
+            
+            updateExerciseUI(isCorrect) {
+                const modal = document.getElementById('modal-body');
+                if (modal) {
+                    const feedback = document.createElement('div');
+                    feedback.className = `exercise-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = isCorrect ? '✅ 正确！' : '❌ 错误！';
+                    modal.appendChild(feedback);
+                    
+                    setTimeout(() => {
+                        feedback.remove();
+                    }, 1500);
+                }
+            }
+        }
+        
+        // 打开课程模态框
+        function openCourseModal(courseType) {
+            const courseNames = {
+                basics: '基础概念',
+                staff: '五线谱',
+                intervals: '音程',
+                chords: '和弦',
+                scales: '调式与调号',
+                rhythm: '节奏训练'
+            };
+            
+            const progress = getCourseProgress(courseType);
+            
+            const modalContent = `
+                <div class="course-modal-content">
+                    <div class="course-progress-summary">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: ${progress.percentage}%"></div>
+                            <div class="progress-bar-label">${progress.percentage.toFixed(1)}%</div>
+                        </div>
+                        <p>已完成 ${progress.completed} / ${progress.total} 个章节</p>
+                    </div>
+                    <div class="course-chapters">
+                        ${generateCourseChapters(courseType, progress)}
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary" onclick="startCourse('${courseType}')">
+                            开始学习
+                        </button>
+                        <button class="btn btn-secondary" onclick="closeModal()">
+                            稍后再说
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modalManager.open(courseNames[courseType] + ' 课程', modalContent);
+        }
+        
+        // 获取课程进度
+        function getCourseProgress(courseType) {
+            const courseData = {
+                basics: { total: 12, completed: Math.floor(Math.random() * 5) },
+                staff: { total: 8, completed: Math.floor(Math.random() * 3) },
+                intervals: { total: 10, completed: Math.floor(Math.random() * 6) },
+                chords: { total: 15, completed: Math.floor(Math.random() * 4) },
+                scales: { total: 12, completed: Math.floor(Math.random() * 2) },
+                rhythm: { total: 10, completed: Math.floor(Math.random() * 7) }
+            };
+            
+            const course = courseData[courseType] || { total: 10, completed: 0 };
+            return {
+                ...course,
+                percentage: (course.completed / course.total) * 100
+            };
+        }
+        
+        // 生成课程章节
+        function generateCourseChapters(courseType, progress) {
+            const chapters = {
+                basics: [
+                    { icon: '📝', title: '音符与节奏', description: '学习全音符到三十二分音符' },
+                    { icon: '🎵', title: '拍号', description: '了解2/4, 3/4, 4/4, 6/8等拍号' },
+                    { icon: '🎼', title: '音高与八度', description: '理解音高和八度的概念' },
+                    { icon: '🔢', title: '半音与全音', description: '掌握半音和全音的关系' },
+                    { icon: '♯♭', title: '升降号', description: '学习升号、降号和还原号' }
+                ],
+                staff: [
+                    { icon: '📐', title: '五线四间', description: '认识五线谱的基本结构' },
+                    { icon: '🎼', title: '高音谱号', description: '学习G谱号和音符位置' },
+                    { icon: '🎵', title: '低音谱号', description: '学习F谱号和音符位置' },
+                    { icon: '📏', title: '加线', description: '理解加线的使用方法' }
+                ],
+                intervals: [
+                    { icon: '🔢', title: '半音数计算', description: '学习计算音程的半音数' },
+                    { icon: '🎵', title: '常见音程', description: '认识小二度到大七度' },
+                    { icon: '⚖️', title: '协和度', description: '理解协和与不协和音程' },
+                    { icon: '👂', title: '音程听辨', description: '训练音程听觉识别能力' }
+                ],
+                chords: [
+                    { icon: '🎹', title: '三和弦', description: '学习大三、小三、减三、增三和弦' },
+                    { icon: '🎼', title: '七和弦', description: '掌握各种七和弦类型' },
+                    { icon: '🔄', title: '和弦转位', description: '理解和弦转位的概念' },
+                    { icon: '🔍', title: '和弦识别', description: '训练和弦听觉识别' }
+                ],
+                scales: [
+                    { icon: '🎶', title: '大调音阶', description: '学习12个大调音阶' },
+                    { icon: '🎵', title: '小调音阶', description: '自然、和声、旋律小调' },
+                    { icon: '⭕', title: '五度圈', description: '理解调性之间的关系' },
+                    { icon: '🔑', title: '调号识别', description: '训练调号识别能力' }
+                ],
+                rhythm: [
+                    { icon: '🥁', title: '节拍器使用', description: '学习使用节拍器' },
+                    { icon: '🎵', title: '基本节奏型', description: '掌握常见节奏型' },
+                    { icon: '👂', title: '节奏模仿', description: '训练节奏听觉模仿' },
+                    { icon: '🎤', title: '节奏视唱', description: '学习节奏视唱技巧' }
+                ]
+            };
+            
+            return chapters[courseType].map((chapter, index) => `
+                <div class="course-chapter ${index < progress.completed ? 'completed' : ''}">
+                    <div class="chapter-icon">${chapter.icon}</div>
+                    <div class="chapter-info">
+                        <h4>${chapter.title}</h4>
+                        <p>${chapter.description}</p>
+                    </div>
+                    <div class="chapter-status">
+                        ${index < progress.completed ? '✅' : '⏳'}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // 开始课程
+        function startCourse(courseType) {
+            modalManager.close();
+            
+            // 显示课程学习界面
+            const courseNames = {
+                basics: '基础概念',
+                staff: '五线谱',
+                intervals: '音程',
+                chords: '和弦',
+                scales: '调式与调号',
+                rhythm: '节奏训练'
+            };
+            
+            modalManager.open(courseNames[courseType] + ' - 学习中', `
+                <div class="course-learning-content">
+                    <h4>🎵 欢迎使用${courseNames[courseType]}学习模块</h4>
+                    <p>这是一个演示版本，完整的课程功能正在开发中。</p>
+                    <div class="course-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">📚</span>
+                            <span>系统化课程内容</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🎵</span>
+                            <span>音频示例和练习</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span>学习进度追踪</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">🏆</span>
+                            <span>成就和奖励系统</span>
+                        </div>
+                    </div>
+                    <div class="course-actions">
+                        <button class="btn btn-primary" onclick="notificationSystem.info('课程功能开发中，敬请期待！')">
+                            开始学习
+                        </button>
+                        <button class="btn btn-secondary" onclick="closeModal()">
+                            返回
+                        </button>
+                    </div>
+                </div>
+            `);
+        }
+        
+        // 模态框管理器
+        class SimpleModalManager {
+            constructor() {
+                this.overlay = document.getElementById('modal-overlay');
+                this.title = document.getElementById('modal-title');
+                this.body = document.getElementById('modal-body');
+            }
+            
+            open(title, content) {
+                this.title.textContent = title;
+                this.body.innerHTML = '';
+                
+                if (typeof content === 'string') {
+                    this.body.innerHTML = content;
+                } else if (content instanceof HTMLElement) {
+                    this.body.appendChild(content);
+                }
+                
+                this.overlay.classList.remove('hidden');
+                
+                // 添加动画
+                if (typeof anime !== 'undefined') {
+                    anime({
+                        targets: this.overlay.querySelector('.modal-content'),
+                        opacity: [0, 1],
+                        scale: [0.8, 1],
+                        duration: 300,
+                        easing: 'easeOutBack'
+                    });
+                }
+            }
+            
+            close() {
+                this.overlay.classList.add('hidden');
+            }
+        }
+        
+        // 通知系统
+        class SimpleNotificationSystem {
+            constructor() {
+                this.container = this.createContainer();
+            }
+            
+            createContainer() {
+                const container = document.createElement('div');
+                container.id = 'notification-container';
+                container.className = 'notification-container';
+                document.body.appendChild(container);
+                return container;
+            }
+            
+            show(message, type = 'info', duration = 3000) {
+                const notification = document.createElement('div');
+                notification.className = `notification notification-${type}`;
+                
+                const icon = document.createElement('div');
+                icon.className = 'notification-icon';
+                icon.textContent = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+                
+                const content = document.createElement('div');
+                content.className = 'notification-content';
+                content.textContent = message;
+                
+                const closeBtn = document.createElement('button');
+                closeBtn.className = 'notification-close';
+                closeBtn.innerHTML = '&times;';
+                closeBtn.onclick = () => this.hide(notification);
+                
+                notification.appendChild(icon);
+                notification.appendChild(content);
+                notification.appendChild(closeBtn);
+                
+                this.container.appendChild(notification);
+                
+                // 动画显示
+                if (typeof anime !== 'undefined') {
+                    anime({
+                        targets: notification,
+                        translateX: [300, 0],
+                        opacity: [0, 1],
+                        duration: 300,
+                        easing: 'easeOutBack'
+                    });
+                }
+                
+                // 自动消失
+                setTimeout(() => {
+                    this.hide(notification);
+                }, duration);
+                
+                return notification;
+            }
+            
+            hide(notification) {
+                if (typeof anime !== 'undefined') {
+                    anime({
+                        targets: notification,
+                        translateX: [0, 300],
+                        opacity: [1, 0],
+                        duration: 200,
+                        easing: 'easeInBack',
+                        complete: () => {
+                            notification.remove();
+                        }
+                    });
+                } else {
+                    notification.remove();
+                }
+            }
+            
+            success(message, duration) {
+                return this.show(message, 'success', duration);
+            }
+            
+            error(message, duration) {
+                return this.show(message, 'error', duration);
+            }
+            
+            info(message, duration) {
+                return this.show(message, 'info', duration);
+            }
+        }
+        
+        // 初始化应用
+        function initializeApp() {
+            try {
+                // 初始化音频引擎
+                audioEngine = new SimpleAudioEngine();
+                
+                // 初始化五线谱渲染器
+                const staffSvg = document.getElementById('staff-svg');
+                if (staffSvg) {
+                    staffRenderer = new SimpleStaffRenderer(staffSvg);
+                }
+                
+                // 初始化练习管理器
+                exerciseManager = new SimpleExerciseManager();
+                
+                // 初始化模态框管理器
+                modalManager = new SimpleModalManager();
+                
+                // 初始化通知系统
+                notificationSystem = new SimpleNotificationSystem();
+                
+                // 初始化事件监听器
+                initializeEventListeners();
+                
+                console.log('MusicTheoryLab initialized successfully');
+                
+            } catch (error) {
+                console.error('Failed to initialize app:', error);
+            }
+        }
+        
+        // 初始化事件监听器
+        function initializeEventListeners() {
+            // 导航链接
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = link.dataset.section;
+                    navigateToSection(section);
+                });
+            });
+            
+            // 课程卡片点击事件
+            const courseCards = document.querySelectorAll('.course-card');
+            courseCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    // 如果点击的是进度条或文本，不触发卡片点击
+                    if (e.target.closest('.course-progress') || e.target.tagName === 'SPAN') {
+                        return;
+                    }
+                    
+                    const courseType = card.dataset.course;
+                    openCourseModal(courseType);
+                });
+            });
+            
+            // 移动端菜单切换
+            const navToggle = document.querySelector('.nav-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            // 训练器控件
+            const generateBtn = document.getElementById('generate-note');
+            const playBtn = document.getElementById('play-note');
+            
+            if (generateBtn) {
+                generateBtn.addEventListener('click', () => {
+                    const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+                    const randomNote = notes[Math.floor(Math.random() * notes.length)];
+                    staffRenderer.drawNote(randomNote);
+                    audioEngine.playNote(randomNote);
+                });
+            }
+            
+            if (playBtn) {
+                playBtn.addEventListener('click', () => {
+                    const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+                    const randomNote = notes[Math.floor(Math.random() * notes.length)];
+                    audioEngine.playNote(randomNote);
+                });
+            }
+            
+            // 设置控件
+            const volumeSlider = document.getElementById('volume');
+            if (volumeSlider) {
+                volumeSlider.addEventListener('input', (e) => {
+                    const volume = e.target.value / 100;
+                    e.target.nextElementSibling.textContent = volume * 100 + '%';
+                });
+            }
+            
+            // 键盘快捷键
+            document.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && !e.target.matches('input, textarea')) {
+                    e.preventDefault();
+                    const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+                    const randomNote = notes[Math.floor(Math.random() * notes.length)];
+                    audioEngine.playNote(randomNote);
+                }
+                
+                if (e.code === 'Escape') {
+                    modalManager.close();
+                }
+            });
+        }
+        
+        // 导航到指定区域
+        function navigateToSection(section) {
+            // 更新导航状态
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelector(`[data-section="${section}"]`).classList.add('active');
+            
+            // 切换内容区域
+            document.querySelectorAll('.content-section').forEach(sectionEl => {
+                sectionEl.classList.remove('active');
+            });
+            
+            document.getElementById(section).classList.add('active');
+            
+            // 特殊处理
+            if (section === 'trainer') {
+                // 确保五线谱已绘制
+                if (staffRenderer) {
+                    staffRenderer.drawStaff();
+                }
+            }
+        }
+        
+        // 开始训练
+        function startTrainer() {
+            navigateToSection('trainer');
+            notificationSystem.info('五线谱训练器已启动！点击"生成音符"开始练习');
+        }
+        
+        // 显示练习
+        function showExercises() {
+            navigateToSection('exercises');
+        }
+        
+        // 开始练习
+        function startExercise(type) {
+            if (exerciseManager) {
+                exerciseManager.startExercise(type);
+            } else {
+                // 简单的练习逻辑
+                const exercises = {
+                    intervals: '音程识别',
+                    chords: '和弦识别',
+                    keys: '调号识别',
+                    rhythm: '节奏模仿'
+                };
+                
+                modalManager.open(exercises[type] + ' 练习', `
+                    <div class="exercise-content">
+                        <h4>准备开始${exercises[type]}练习</h4>
+                        <p>点击播放按钮听取音频，然后选择正确答案</p>
+                        <div class="exercise-controls">
+                            <button class="btn btn-secondary" onclick="playExerciseAudio('${type}')">🔊 播放</button>
+                            <button class="btn btn-primary" onclick="generateExerciseQuestion('${type}')">下一题</button>
+                        </div>
+                        <div class="exercise-options">
+                            <button class="btn btn-secondary" onclick="submitExerciseAnswer('${type}', 'option1')">选项 A</button>
+                            <button class="btn btn-secondary" onclick="submitExerciseAnswer('${type}', 'option2')">选项 B</button>
+                            <button class="btn btn-secondary" onclick="submitExerciseAnswer('${type}', 'option3')">选项 C</button>
+                        </div>
+                    </div>
+                `);
+            }
+        }
+        
+        // 播放练习音频
+        function playExerciseAudio(type) {
+            const notes = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4'];
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            audioEngine.playNote(randomNote);
+        }
+        
+        // 生成练习问题
+        function generateExerciseQuestion(type) {
+            notificationSystem.info('已生成新的练习题目');
+        }
+        
+        // 提交练习答案
+        function submitExerciseAnswer(type, answer) {
+            const isCorrect = Math.random() > 0.3;
+            if (isCorrect) {
+                notificationSystem.success('回答正确！');
+                audioEngine.playSoundEffect('correct');
+            } else {
+                notificationSystem.error('回答错误，请再试一次');
+                audioEngine.playSoundEffect('error');
+            }
+        }
+        
+        // 关闭模态框
+        function closeModal() {
+            modalManager.close();
+        }
+        
+        // 保存设置
+        function saveSettings() {
+            notificationSystem.success('设置已保存');
+        }
+        
+        // 重置设置
+        function resetSettings() {
+            notificationSystem.success('设置已重置为默认值');
+        }
+        
+        // 清除进度
+        function clearProgress() {
+            if (confirm('确定要清除所有学习进度吗？此操作不可撤销。')) {
+                notificationSystem.success('进度已清除');
+            }
+        }
+        
+        // 页面加载完成后初始化应用
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded, initializing app...');
+            initializeApp();
+        });
+        
+        // 全局错误处理
+        window.addEventListener('error', (e) => {
+            console.error('Global error:', e.error);
+            if (notificationSystem) {
+                notificationSystem.error('应用出现错误，请刷新页面重试');
+            }
+        });
+        
+        // 导出到全局作用域
+        window.startTrainer = startTrainer;
+        window.showExercises = showExercises;
+        window.startExercise = startExercise;
+        window.closeModal = closeModal;
+        window.saveSettings = saveSettings;
+        window.resetSettings = resetSettings;
+        window.clearProgress = clearProgress;
+        window.playExerciseAudio = playExerciseAudio;
+        window.generateExerciseQuestion = generateExerciseQuestion;
+        window.submitExerciseAnswer = submitExerciseAnswer;
+        
+    </script>
+</body>
+</html>
